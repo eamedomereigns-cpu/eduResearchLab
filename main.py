@@ -8,9 +8,13 @@ app = FastAPI(title=APP_NAME)
 app.include_router(router)
 
 # Enable CORS
+origins = [
+    "https://edu-lab-gamma.vercel.app",  # <-- your frontend URL
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # React dev server origin
+    allow_origins=origins,  # React dev server origin
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
