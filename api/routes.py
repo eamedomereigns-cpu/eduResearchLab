@@ -8,3 +8,7 @@ router = APIRouter()
 def predict_student_performance(data: StudentInput):
     prediction = predictor_service.predict(data.dict())
     return {"predicted_target": prediction}
+
+@router.get("/health")
+def health():
+    return {"status": "ok"}
