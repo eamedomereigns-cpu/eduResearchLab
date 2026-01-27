@@ -2,9 +2,6 @@ from enum import Enum
 from pydantic import BaseModel, Field
 from typing import Optional
 
-# ------------------------
-# Enums for Categorical Fields
-# ------------------------
 
 class ParentalInvolvementEnum(str, Enum):
     low = "Low"
@@ -67,12 +64,7 @@ class GenderEnum(str, Enum):
     female = "Female"
 
 
-# ------------------------
-# Pydantic Models
-# ------------------------
-
 class StudentInput(BaseModel):
-    # Numeric fields
     Hours_Studied: Optional[int] = Field(default=25)
     Attendance: Optional[int] = Field(default=75)
     Sleep_Hours: Optional[int] = Field(default=7)
@@ -80,7 +72,6 @@ class StudentInput(BaseModel):
     Tutoring_Sessions: Optional[int] = Field(default=5)
     Physical_Activity: Optional[int] = Field(default=2)
 
-    # Categorical fields
     Parental_Involvement: ParentalInvolvementEnum = ParentalInvolvementEnum.medium
     Access_to_Resources: AccessToResourcesEnum = AccessToResourcesEnum.average
     Extracurricular_Activities: ExtracurricularActivitiesEnum = ExtracurricularActivitiesEnum.yes
